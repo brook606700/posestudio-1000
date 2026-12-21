@@ -15,9 +15,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Assemble site (www + downloads)
+        run: |
+          mkdir -p _site
+          cp -r www/. _site/
+          mkdir -p _site/downloads
+          cp -r downloads/. _site/downloads/ 2>/dev/null || true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: 'www'
+          path: '_site'
       - id: deployment
         uses: actions/deploy-pages@v4
