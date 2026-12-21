@@ -1,0 +1,25 @@
+{
+  "name": "posestudio-pro-1000",
+  "version": "1.0.0",
+  "description": "韓風人像引導大師 1000（Android & iOS 雙平台離線 App）",
+  "scripts": {
+    "serve": "npx serve www",
+    "assets": "npx capacitor-assets generate --iconBackgroundColor '#0d0f14' --splashBackgroundColor '#0d0f14'",
+    "sync": "npx cap sync",
+    "android:init": "npx cap add android && npm run assets && npx cap sync android",
+    "ios:init": "npx cap add ios && npm run assets && npx cap sync ios",
+    "android": "npx cap open android",
+    "ios": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/splash-screen": "^6.0.2",
+    "@capacitor/status-bar": "^6.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/ios": "^6.1.2",
+    "@capacitor/assets": "^3.0.5"
+  }
+}

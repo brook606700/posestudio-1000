@@ -1,0 +1,19 @@
+name: Cloud Build iOS Project (macOS Runner)
+on:
+  workflow_dispatch:
+jobs:
+  build-ios:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npx cap add ios
+      - run: npx capacitor-assets generate --ios --iconBackgroundColor '#0d0f14' --splashBackgroundColor '#0d0f14'
+      - run: npx cap sync ios
+      - name: Archive Unsigned iOS Build (Verify Compilation)
+        working-directory: ios/App
+        run: |
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO build

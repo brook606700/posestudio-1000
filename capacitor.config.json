@@ -1,0 +1,12 @@
+{
+  "appId": "com.posestudio.korean1000",
+  "appName": "韓風人像引導1000",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "ios": {
+    "contentInset": "automatic"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
