@@ -14,18 +14,26 @@ const context = await browser.newContext({
   locale: 'zh-TW'
 });
 const page = await context.newPage();
+page.setDefaultTimeout(30000);
 
-async function waitImages() {
-  await page.evaluate(async () => {
-    const imgs = [...document.querySelectorAll('img')].filter(i => i.offsetParent !== null);
-    await Promise.all(imgs.map(i => (i.complete && i.naturalWidth > 0) ? Promise.resolve() : new Promise(r => { i.onload = i.onerror = r; })));
-  });
-  await page.waitForTimeout(800);
+async function waitImages(ms = 4000) {
+  await page.evaluate(async (timeout) => {
+    const inView = [...document.querySelectorAll('img')].filter(i => {
+      const r = i.getBoundingClientRect();
+      return i.offsetParent !== null && r.bottom > 0 && r.top < window.innerHeight && r.width > 0;
+    });
+    await Promise.race([
+      Promise.all(inView.map(i => (i.complete && i.naturalWidth > 0) ? Promise.resolve() : new Promise(r => { i.onload = i.onerror = r; }))),
+      new Promise(r => setTimeout(r, timeout))
+    ]);
+  }, ms);
+  await page.waitForTimeout(700);
 }
 
-await page.goto(BASE, { waitUntil: 'networkidle' });
+await page.goto(BASE, { waitUntil: 'domcontentloaded' });
 await page.waitForSelector('#photoGrid .card img');
 await waitImages();
+
 await page.screenshot({ path: `${OUT}/screenshot_01_explore.png` });
 
 await page.click('#photoGrid .card');
