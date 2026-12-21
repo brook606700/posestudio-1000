@@ -1,0 +1,23 @@
+name: Capture Store Screenshots
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save playwright@1.49.1
+      - run: npx playwright install --with-deps chromium
+      - run: node .github/scripts/capture-store-screenshots.mjs
+      - name: Commit screenshots
+        run: |
+          git config user.name "CubeLV AI"
+          git config user.email "ai@cubelv.com"
+          git add store_assets/store_screenshots
+          git diff --cached --quiet || git commit -m "更新商店宣傳截圖（實際 App 畫面四張）"
+          git push
