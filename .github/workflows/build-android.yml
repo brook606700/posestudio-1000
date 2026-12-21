@@ -19,11 +19,34 @@ jobs:
       - run: npx cap add android
       - run: npx capacitor-assets generate --android --iconBackgroundColor '#0d0f14' --splashBackgroundColor '#0d0f14'
       - run: npx cap sync android
+      - name: Prepare Android upload keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > upload-keystore.p12
+            echo "Keystore ready"
+          else
+            echo "::warning::ANDROID_KEYSTORE_BASE64 未設定，Release AAB 將不簽章（無法上傳 Google Play）"
+          fi
       - name: Build Debug APK & Release AAB
         working-directory: android
+        env:
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug bundleRelease
+          ./gradlew assembleDebug
+          if [ -f "$GITHUB_WORKSPACE/upload-keystore.p12" ]; then
+            ./gradlew bundleRelease \
+              -Pandroid.injected.signing.store.file="$GITHUB_WORKSPACE/upload-keystore.p12" \
+              -Pandroid.injected.signing.store.password="$KS_PASS" \
+              -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+              -Pandroid.injected.signing.key.password="$KEY_PASS"
+          else
+            ./gradlew bundleRelease
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: PoseGuide-1000-Android-Builds
