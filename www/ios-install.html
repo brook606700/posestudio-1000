@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>iPhone 安裝教學｜韓風人像引導大師 1000</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;background:#0d0f14;color:#f5f6fa;line-height:1.75;max-width:780px;margin:0 auto;padding:36px 20px 64px;}
+h1{font-size:1.6rem;color:#e5b887;margin-bottom:8px;}
+h2{font-size:1.1rem;color:#f5f6fa;margin-top:26px;margin-bottom:8px;border-left:3px solid #e5b887;padding-left:10px;}
+p,li{color:#cbd5e1;font-size:0.95rem;}
+ol,ul{padding-left:22px;margin:8px 0;}
+li{margin-bottom:6px;}
+a{color:#e5b887;}
+.card{background:#151821;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:18px 20px;margin:16px 0;}
+.btn{display:inline-block;margin-top:6px;padding:10px 18px;border-radius:999px;background:#e5b887;color:#141414;font-weight:700;text-decoration:none;font-size:0.92rem;}
+.btn.ghost{background:transparent;color:#e5b887;border:1px solid rgba(229,184,135,0.45);margin-left:8px;}
+.back{display:inline-block;margin-bottom:20px;text-decoration:none;font-size:0.88rem;color:#e5b887;}
+.small{font-size:0.84rem;color:#94a3b8;}
+</style></head><body>
+<a class="back" href="index.html">← 返回人像引導圖庫</a>
+<h1>iPhone 安裝教學</h1>
+<p class="small">韓風人像引導大師 1000（PoseStudio Pro）・100% 離線・免上架商店也能裝到桌面全螢幕使用</p>
+
+<div class="card">
+  <strong>方法一：用 Safari 加入主畫面（最快，10 秒完成）</strong>
+  <ol>
+    <li>用 iPhone 的 <strong>Safari</strong> 開啟：<br><a href="https://brook606700.github.io/posestudio-1000/">https://brook606700.github.io/posestudio-1000/</a></li>
+    <li>點畫面下方中間的「<strong>分享</strong>」按鈕（方框＋向上箭頭）。</li>
+    <li>往上滑，點「<strong>加入主畫面</strong>」。</li>
+    <li>右上角點「<strong>加入</strong>」，桌面就會出現專屬圖示。</li>
+    <li>從桌面開啟，就是無網址列的全螢幕 App 介面；開啟過一次後，沒有網路也能照樣使用 1,000 張圖與攝影註解。</li>
+  </ol>
+  <a class="btn" href="https://brook606700.github.io/posestudio-1000/">開啟線上版</a>
+</div>
+
+<div class="card">
+  <strong>方法二：雲端編譯 iOS 專案（給想用 Xcode 上架的人）</strong>
+  <p>受 Apple 規定限制，要產生可安裝到 iPhone 的 .ipa，必須在 macOS＋Xcode 環境並用您的 Apple Developer 帳號簽章，所以目前沒有可直接下載的 .ipa。若您有 Mac 或 Apple Developer 帳號：</p>
+  <ul>
+    <li>到 GitHub Actions 執行「Cloud Build iOS Project (macOS Runner)」，會在免費的 macOS 主機編譯 iOS 專案。</li>
+    <li>用 Xcode 開啟 <code>ios/App/App.xcworkspace</code>，選您的 Team 簽章後即可安裝到 iPhone 或上傳 TestFlight。</li>
+  </ul>
+  <a class="btn ghost" href="https://github.com/brook606700/posestudio-1000/actions/workflows/build-ios.yml">前往 iOS 雲端編譯</a>
+</div>
+
+<div class="card">
+  <strong>Android 使用者</strong>
+  <p>可直接下載測試版 APK 安裝（需允許「未知來源」）：<br>
+  <a href="downloads/PoseStudio_1000_v2.apk" download>下載 PoseStudio_1000_v2.apk</a></p>
+</div>
+</body></html>
